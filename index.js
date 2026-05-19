@@ -5,6 +5,8 @@ const sqlite = require('sqlite3')
 
 
 const app = express()
+
+const PORT = process.env.PORT || 3000;
 //********** */ ----------Configuraciones -------*/
 
 app.set('view engine', 'ejs')
@@ -189,6 +191,6 @@ app.get('/eliminar_marca', (req, res) => {
 })
 
 //**************** Ejecucion del servidor  */
-app.listen(3000, () => {
+app.listen(PORT, () => {
     console.log('El servidor se conecto con exito')
 })
