@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+</head>
+
+<body>
+    <form action="/editar" method="post">
+        <div class="card mx-auto mt-5" style="width: 25rem;">
+            <div class="card-body">
+                <input type="hidden" name="id" value="<%= fila[0].id %>">
+                <label>Nombre del producto</label>
+                <input type="text" name="nombre" class="form-control" required minlength="4" required maxlength="30"
+                    value="<%= fila[0].nombre %>" >
+
+                <label>Marca</label>
+             
+                <select class="form-select" name="marca" value="<%= fila[0].marca %>">
+                  <%    for (let elem of marcas) { %>
+
+                            <option value=" <%= elem.id %>" <%= elem.id == fila[0].marca ? 'selected ' : '' % >>
+                                <%= elem.marca %>
+                            </option>
+                        <% } %>
+                </select>
+
+                <label>Precio</label>
+                <input type="number" name="precio" class="form-control" min="1" max="1000" value="<%= fila[0].precio %>">
+
+
+
+                <label>Stock</label>
+                <input type="number" name="stock" class="form-control" min="1" max="500" value="<%= fila[0].stock %>">
+
+            </div>
+            <div class="card-footer">
+               <button type="submit" class="btn btn-primary">Modificar</button>
+                <button type="reset" class="btn btn-secondary">Restablecer</button>
+                <button href=""></button>
+            </div>
+        </div>
+
+    </form>
+</body>
+
+</html>
